@@ -1,4 +1,4 @@
-# GreenAware — A Community Environmental Engagement Platform
+# GreenAware — Community Environmental Engagement Platform
 
 > **Connecting citizens and sustainability administrators in one unified, gamified platform for local eco-action, environmental issue reporting, and measurable community impact.**
 
