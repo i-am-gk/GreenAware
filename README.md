@@ -253,6 +253,6 @@ Docker automatically builds the PHP-Apache container, launches MySQL 8.0, import
 
 ## 7. Credits & Academic Context
 
-- **Made by:** Ghani Abdul Rehman Khan and Mahnoor Kalsoom
+- **Made by:** Ghani Abdul Rehman Khan & Mahnoor Kalsoom
 - **Academic Project:** 5th Semester Project *(Competition-Winning Project)* — **COMSATS University Islamabad, Abbottabad Campus**
 - **License:** Distributed under the [MIT License](LICENSE).
