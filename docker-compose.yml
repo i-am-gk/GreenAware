@@ -1,0 +1,39 @@
+services:
+  web:
+    build: .
+    container_name: greenaware_web
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: greenaware_db
+      DB_USER: greenaware
+      DB_PASS: greenaware_secret
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/var/www/html
+
+  db:
+    image: mysql:8.0
+    container_name: greenaware_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret_change_me
+      MYSQL_DATABASE: greenaware_db
+      MYSQL_USER: greenaware
+      MYSQL_PASSWORD: greenaware_secret
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./database/schema_and_seed.sql:/docker-entrypoint-initdb.d/01-schema_and_seed.sql:ro
+      - greenaware_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_secret_change_me"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  greenaware_mysql_data:
